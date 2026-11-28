@@ -27,16 +27,25 @@ const max = +(process.env.EN_COK || 0) || undefined; // tek çalıştırmada en 
 const skipP = path.join(ROOT, 'raw', 'bricskor_skip.json'); // eli olmayan olaylar (ör. genel sıralama) her gün tekrar çekilmesin
 const skip = readJSON(skipP, {});
 const known = {};
+const knownDates = {};
 const idsOf = c => { const d = path.join(ROOT, 'raw', c.slug); return fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) : []; };
-for (const c of clubs) known[c.vugraph] = [...idsOf(c), ...(skip[c.vugraph] || [])];
+for (const c of clubs) {
+  known[c.vugraph] = [...idsOf(c), ...(skip[c.vugraph] || [])];
+  const idx = readJSON(path.join(ROOT, 'public', 'data', c.slug, 'index.json'), null);
+  if (idx && Array.isArray(idx.events)) {
+    const dc = {};
+    for (const e of idx.events) if (e.date) dc[e.date] = (dc[e.date] || 0) + 1;
+    knownDates[c.vugraph] = dc;
+  }
+}
 
 const browser = await chromium.launch(process.env.CHROME_CHANNEL === 'none' ? {} : { channel: process.env.CHROME_CHANNEL || 'chrome' }).catch(() => chromium.launch());
 const page = await browser.newPage();
-await page.goto(`https://clubs.vugraph.com/${clubs[0].vugraph}/calendar.php`, { timeout: 60000 });
+await page.goto(`https://clubs.vugraph.com/${clubs[0].vugraph}/calendar/`, { timeout: 60000 });
 await page.addScriptTag({ content: fs.readFileSync(path.join(ROOT, 'tools', 'scrape.js'), 'utf8') });
 page.setDefaultTimeout(0);
-const res = await page.evaluate(([c, m, d, k, x]) => window.bricskorScrape(c, { months: m, days: d, known: k, max: x, download: false }),
-  [clubs.map(c => c.vugraph), monthsCount, days, known, max]);
+const res = await page.evaluate(([c, m, d, k, kd, x]) => window.bricskorScrape(c, { months: m, days: d, known: k, knownDates: kd, max: x, download: false }),
+  [clubs.map(c => c.vugraph), monthsCount, days, known, knownDates, max]);
 const data = await page.evaluate(() => window.__bricskorOut || {});
 await browser.close();
 

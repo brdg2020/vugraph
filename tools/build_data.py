@@ -187,7 +187,7 @@ def build(raw, club_slug, club_name, out_dir, raw_hints=None, sim_pool=None):
     players = PLAYERS
     os.makedirs(f"{out_dir}/data/{club_slug}/t", exist_ok=True)
 
-    for ev in sorted(raw.values(), key=lambda e: e["id"]):
+    for ev in sorted(raw.values(), key=lambda e: str(e["id"])):
         name, date, time = parse_title(ev["title"])
         if not ev.get("pairs"):
             continue
