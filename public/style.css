@@ -482,17 +482,30 @@ table.dd{font-size:13px}
 @media (max-width:1100px){.bv{grid-template-columns:minmax(0,1fr)}.bv>*{min-width:0}}
 @media (min-width:621px){.hb{width:100%;max-width:260px}}
 @media (max-width:620px){
-  .pt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px 6px;gap:5px}
-  .info2,.info3{white-space:normal}
+  .top{padding:6px 12px}
+  .brand{font-size:18px;gap:6px}
+  .logo,.logo svg{width:24px;height:24px}
+  .topnav a{padding:4px 8px;font-size:14px}
+  .bstrip-wrap{top:38px;padding:4px 0;margin-bottom:6px}
+  .bk{min-width:30px;height:30px;font-size:13px;border-radius:7px}
+  .nav-arrow{width:32px;height:30px;font-size:20px;border-radius:9px}
+  .pt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px;gap:4px}
+  .info2,.info3{white-space:normal;font-size:11px;line-height:1.2}
+  .info2 .cl{font-size:16px;margin-right:6px}
   .hW,.hE{align-self:stretch}
-  .hb{padding:5px 6px 6px}
-  .hn{font-size:11px;margin-bottom:2px}
-  .hl{min-height:26px}
-  .sy{width:15px;flex:0 0 15px;font-size:15px}
-  .ck{min-width:14px;font-size:16px;min-height:26px;padding:2px 1px;letter-spacing:-.5px}
-  .ck i{font-size:9px;min-width:11px;min-height:11px;margin-top:1px}
-  .mid{height:84px}
-  .cs.cW,.cs.cE{top:30px}
-  .bnum{font-size:28px}
-  .tc2{font-size:17px}
+  .hb{padding:3px 6px 4px;border-radius:8px;min-height:0}
+  .hn{font-size:11px;line-height:1.2;margin-bottom:1px}
+  .hl{min-height:19px;line-height:1}
+  .sy{width:14px;flex:0 0 14px;font-size:14px}
+  .ck{min-width:13.5px;font-size:15px;min-height:18px;padding:1px .5px;line-height:1.05;letter-spacing:-.5px}
+  .ck i:empty,.hb:not(.turn) .ck i{display:none}
+  .ck i{font-size:9px;min-width:11px;min-height:10px;line-height:10px;margin-top:1px;padding:0 2px}
+  .mid{height:64px;border-radius:10px}
+  .cs{width:17px;height:17px;font-size:9.5px;border-radius:4px}
+  .cs.cN,.cs.cS{left:calc(50% - 8.5px)}
+  .cs.cN{top:2px}.cs.cS{bottom:2px}
+  .cs.cW,.cs.cE{top:23px}
+  .tr{inset:4px 26px}
+  .bnum{font-size:22px}
+  .tc2{font-size:14px;padding:1px 4px}
 }
