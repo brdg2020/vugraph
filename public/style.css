@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px;overflow-x:clip}
 .loading{padding:60px 0;text-align:center;color:var(--muted)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--brand);color:var(--brand-ink);box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .brand{display:flex;align-items:center;gap:8px;color:#fff;font-size:20px;letter-spacing:-.3px;font-weight:600}
@@ -299,7 +299,7 @@ table.dd td.no{color:var(--muted)}
 @media print{.print-only{display:block}.print-only~*{display:none}}
 .bstrip-wrap{display:flex;align-items:center;gap:6px;margin:0 0 12px;position:sticky;top:50px;z-index:5;background:var(--bg);padding:6px 0}
 body.embed .bstrip-wrap{top:0}
-.bstrip{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth;padding:2px}
+.bstrip{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth;padding:2px}
 .bstrip::-webkit-scrollbar{display:none}
 .bk{flex:0 0 auto;min-width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px}
 .bk:hover{border-color:var(--brand);text-decoration:none}
@@ -479,5 +479,20 @@ table.dd{font-size:13px}
 
 /* El tablosu taşmasın: orta genişliklerde (620–740 ve 860–1100 px) Batı/Doğu eli kenardan kesiliyordu.
    Yan panel tablo sığana kadar alta iner; el kutuları sütuna sığacak kadar daralır. */
-@media (max-width:1100px){.bv{grid-template-columns:1fr}}
+@media (max-width:1100px){.bv{grid-template-columns:minmax(0,1fr)}.bv>*{min-width:0}}
 @media (min-width:621px){.hb{width:100%;max-width:260px}}
+@media (max-width:620px){
+  .pt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px 6px;gap:5px}
+  .info2,.info3{white-space:normal}
+  .hW,.hE{align-self:stretch}
+  .hb{padding:5px 6px 6px}
+  .hn{font-size:11px;margin-bottom:2px}
+  .hl{min-height:26px}
+  .sy{width:15px;flex:0 0 15px;font-size:15px}
+  .ck{min-width:14px;font-size:16px;min-height:26px;padding:2px 1px;letter-spacing:-.5px}
+  .ck i{font-size:9px;min-width:11px;min-height:11px;margin-top:1px}
+  .mid{height:84px}
+  .cs.cW,.cs.cE{top:30px}
+  .bnum{font-size:28px}
+  .tc2{font-size:17px}
+}
