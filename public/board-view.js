@@ -152,7 +152,7 @@ export function mountPlayer(root, board, opts) {
       return `<div class="hl"><span class="sy ${su}">${SYM[su]}</span>${cards || '<span class="void">—</span>'}</div>`;
     }).join('');
     const nm = S.names[seat];
-    return `<div class="hb h${seat}${isTurn ? ' turn' : ''}"><div class="hn"><b>${seat}</b>${nm ? ' ' + esc(nm) : ''}${seat === S.con.by ? ' <em>dek.</em>' : ''}</div>${lines}</div>`;
+    return `<div class="hb h${seat}${isTurn ? ' turn' : ''}"><div class="hn"><b>${seat}</b>${nm ? `<span class="nm">${esc(nm)}</span>` : ''}${seat === S.con.by ? '<em>dek.</em>' : ''}</div>${lines}</div>`;
   }
 
   function draw() {

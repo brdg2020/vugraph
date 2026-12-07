@@ -517,3 +517,17 @@ table.dd{font-size:13px}
   .bnum{font-size:20px}
   .tc2{font-size:12px;padding:1px 3px}
 }
+
+/* iPhone Safari: <button> kartlar sitenin yazı tipini almıyor (daha geniş sistem fontu) → 7 kartlık renk iki satıra taşıyordu.
+   Kartlar sayfa fontunu kullanır; telefonda bir renk her zaman tek satır kalır, gerekirse kartlar sıkışır.
+   Oyuncu adı uzunsa yalnız ad kısalır, "dek." etiketi hep görünür. */
+.ck{font-family:inherit;-webkit-appearance:none;appearance:none;margin:0;-webkit-text-size-adjust:100%}
+.hn{display:flex;align-items:center;gap:3px;min-width:0}
+.hn b{flex:0 0 auto;margin-right:0}
+.hn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
+.hn em{flex:0 0 auto}
+@media (max-width:620px){
+  .hl{flex-wrap:nowrap}
+  .ck{flex:0 1 auto;min-width:0;padding-left:0;padding-right:0;margin-right:3px}
+  .hW,.hE{overflow:hidden}
+}

@@ -1,5 +1,5 @@
 // briçskor — kulüp turnuva sonuçları
-import { mountPlayer } from '/board-view.js?v=3';
+import { mountPlayer } from '/board-view.js?v=4';
 const $app = document.getElementById('app');
 const $modal = document.getElementById('modal');
 const SEATS = ['N', 'E', 'S', 'W'];
